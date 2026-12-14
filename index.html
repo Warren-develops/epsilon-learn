@@ -818,42 +818,56 @@
             <div id="quizSection" class="section hidden">
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
-                    <!-- Quiz Creator / Menu -->
+                    <!-- Quiz Creator launcher -->
                     <div class="lg:col-span-1">
-                        <div class="glass p-6 rounded-2xl sticky top-6">
-                            <h2 class="text-xl font-bold text-gray-800 mb-4">Quiz Creator</h2>
+                        <div class="glass p-6 rounded-2xl">
+                            <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center mb-4">
+                                <i data-lucide="clipboard-plus" class="w-6 h-6"></i>
+                            </div>
+                            <h2 class="text-xl font-bold text-gray-800 mb-2">Build a quiz</h2>
+                            <p class="text-sm text-gray-500 mb-5">Create a quiz with your own questions and answers, then test yourself whenever you're ready.</p>
+                            <button id="openQuizModal" type="button" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 rounded-lg transition flex items-center justify-center gap-2">
+                                <i data-lucide="plus" class="w-4 h-4"></i> Create Quiz
+                            </button>
+                        </div>
+                    </div>
+                    <div id="quizModal" class="fixed inset-0 z-[400] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="quizModalTitle">
+                        <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" data-close-modal="quizModal"></div>
+                        <div class="relative glass w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl p-6 sm:p-8 shadow-2xl">
+                            <div class="flex items-start justify-between gap-4 mb-6">
+                                <div>
+                                    <p class="text-sm font-semibold text-purple-700 mb-1">Quiz Creator</p>
+                                    <h2 id="quizModalTitle" class="text-2xl font-bold text-gray-800">Create a quiz</h2>
+                                    <p class="text-sm text-gray-500 mt-1">Add a title and at least one question-answer pair.</p>
+                                </div>
+                                <button type="button" class="p-2 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700" aria-label="Close quiz dialog" data-close-modal="quizModal"><i data-lucide="x" class="w-5 h-5"></i></button>
+                            </div>
                             <form id="quizForm" class="space-y-4">
                                 <div>
-                                    <label class="block text-sm font-medium text-gray-600 mb-1">Quiz Title</label>
-                                    <input id="quizTitle" type="text" placeholder="e.g. Science Chapter 5"
-                                        class="input-field" required>
+                                    <label for="quizTitle" class="block text-sm font-medium text-gray-600 mb-1">Quiz Title</label>
+                                    <input id="quizTitle" type="text" placeholder="e.g. Science Chapter 5" class="input-field" required>
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium text-gray-600 mb-1">Expiration Date</label>
+                                    <label for="quizExpire" class="block text-sm font-medium text-gray-600 mb-1">Expiration Date</label>
                                     <input id="quizExpire" type="datetime-local" class="input-field">
                                     <p class="text-xs text-gray-400 mt-1">Leave empty for no expiration.</p>
                                 </div>
-
                                 <div class="border-t border-gray-100 pt-4">
                                     <div class="flex justify-between items-center mb-2">
                                         <label class="text-sm font-bold text-gray-700">Questions</label>
-                                        <button type="button" onclick="addQuizQuestion()"
-                                            class="text-xs bg-emerald-100 text-emerald-700 px-2 py-1 rounded hover:bg-emerald-200">+
-                                            Add Pair</button>
+                                        <button type="button" onclick="addQuizQuestion()" class="text-xs bg-emerald-100 text-emerald-700 px-3 py-2 rounded-lg hover:bg-emerald-200">+ Add Pair</button>
                                     </div>
                                     <div id="quizQuestionsContainer" class="space-y-3 max-h-60 overflow-y-auto pr-2">
-                                        <!-- Dynamic Q/A pairs go here -->
-                                        <div class="quiz-pair space-y-2 p-2 bg-gray-50 rounded border border-gray-100">
-                                            <input type="text" class="quiz-q input-field text-sm"
-                                                placeholder="Question">
-                                            <input type="text" class="quiz-a input-field text-sm" placeholder="Answer">
+                                        <div class="quiz-pair space-y-2 p-3 bg-gray-50 rounded-xl border border-gray-100">
+                                            <input type="text" class="quiz-q input-field text-sm" placeholder="Question" required>
+                                            <input type="text" class="quiz-a input-field text-sm" placeholder="Answer" required>
                                         </div>
                                     </div>
                                 </div>
-
-                                <button type="submit"
-                                    class="w-full bg-purple-600 hover:bg-purple-700 text-white font-medium py-3 rounded-lg transition">Create
-                                    Quiz</button>
+                                <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-2">
+                                    <button type="button" data-close-modal="quizModal" class="px-5 py-3 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 font-medium transition">Cancel</button>
+                                    <button type="submit" class="px-5 py-3 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-semibold transition">Create Quiz</button>
+                                </div>
                             </form>
                         </div>
                     </div>
@@ -941,22 +955,15 @@
             <div id="flashcardsSection" class="section hidden">
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     <div class="lg:col-span-1">
-                        <div class="glass p-6 rounded-2xl sticky top-6">
-                            <h2 class="text-xl font-bold text-gray-800 mb-4">Create Deck</h2>
-                            <form id="deckForm" class="space-y-4">
-                                <div>
-                                    <label class="block text-sm font-medium text-gray-600 mb-1">Deck Name</label>
-                                    <input id="deckName" type="text" placeholder="e.g. Spanish Vocabulary"
-                                        class="input-field" required>
-                                </div>
-                                <div>
-                                    <label class="block text-sm font-medium text-gray-600 mb-1">Subject</label>
-                                    <input id="deckSubject" type="text" placeholder="e.g. Language" class="input-field">
-                                </div>
-                                <button type="submit"
-                                    class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-3 rounded-lg transition">Create
-                                    Deck</button>
-                            </form>
+                        <div class="glass p-6 rounded-2xl">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
+                                <i data-lucide="layers" class="w-6 h-6"></i>
+                            </div>
+                            <h2 class="text-xl font-bold text-gray-800 mb-2">Create a deck</h2>
+                            <p class="text-sm text-gray-500 mb-5">Organise questions and answers into a deck you can use for revision.</p>
+                            <button id="openDeckModal" type="button" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-lg transition flex items-center justify-center gap-2">
+                                <i data-lucide="plus" class="w-4 h-4"></i> Create Deck
+                            </button>
                         </div>
                     </div>
                     <div class="lg:col-span-2">
@@ -964,6 +971,33 @@
                             <h2 class="text-xl font-bold text-gray-800 mb-6">My Decks</h2>
                             <div id="decksList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                         </div>
+                    </div>
+                </div>
+                <div id="deckModal" class="fixed inset-0 z-[400] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="deckModalTitle">
+                    <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" data-close-modal="deckModal"></div>
+                    <div class="relative glass w-full max-w-lg rounded-2xl p-6 sm:p-8 shadow-2xl">
+                        <div class="flex items-start justify-between gap-4 mb-6">
+                            <div>
+                                <p class="text-sm font-semibold text-emerald-700 mb-1">Flashcards</p>
+                                <h2 id="deckModalTitle" class="text-2xl font-bold text-gray-800">Create a deck</h2>
+                                <p class="text-sm text-gray-500 mt-1">Give your study deck a name and subject.</p>
+                            </div>
+                            <button type="button" class="p-2 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700" aria-label="Close deck dialog" data-close-modal="deckModal"><i data-lucide="x" class="w-5 h-5"></i></button>
+                        </div>
+                        <form id="deckForm" class="space-y-4">
+                            <div>
+                                <label for="deckName" class="block text-sm font-medium text-gray-600 mb-1">Deck Name</label>
+                                <input id="deckName" type="text" placeholder="e.g. Spanish Vocabulary" class="input-field" required>
+                            </div>
+                            <div>
+                                <label for="deckSubject" class="block text-sm font-medium text-gray-600 mb-1">Subject</label>
+                                <input id="deckSubject" type="text" placeholder="e.g. Language" class="input-field">
+                            </div>
+                            <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-2">
+                                <button type="button" data-close-modal="deckModal" class="px-5 py-3 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 font-medium transition">Cancel</button>
+                                <button type="submit" class="px-5 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition">Create Deck</button>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -984,21 +1018,27 @@
                             </button>
                         </div>
 
-                        <!-- Add Card Form -->
-                        <div id="addCardForm" class="hidden mb-6 p-4 bg-gray-50 rounded-xl">
-                            <form id="cardForm" class="space-y-3">
-                                <input id="cardFront" type="text" placeholder="Front (Question)" class="input-field"
-                                    required>
-                                <input id="cardBack" type="text" placeholder="Back (Answer)" class="input-field"
-                                    required>
-                                <div class="flex gap-2">
-                                    <button type="submit"
-                                        class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-2 rounded-lg">Add
-                                        Card</button>
-                                    <button type="button" onclick="hideAddCardForm()"
-                                        class="px-4 bg-gray-300 hover:bg-gray-400 text-gray-700 rounded-lg">Cancel</button>
+                        <!-- Add Card Dialog -->
+                        <div id="addCardModal" class="fixed inset-0 z-[400] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="addCardModalTitle">
+                            <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" data-close-modal="addCardModal"></div>
+                            <div class="relative glass w-full max-w-lg rounded-2xl p-6 sm:p-8 shadow-2xl">
+                                <div class="flex items-start justify-between gap-4 mb-6">
+                                    <div>
+                                        <p class="text-sm font-semibold text-emerald-700 mb-1">Flashcards</p>
+                                        <h2 id="addCardModalTitle" class="text-2xl font-bold text-gray-800">Add a card</h2>
+                                        <p class="text-sm text-gray-500 mt-1">Add the question on the front and its answer on the back.</p>
+                                    </div>
+                                    <button type="button" class="p-2 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700" aria-label="Close card dialog" data-close-modal="addCardModal"><i data-lucide="x" class="w-5 h-5"></i></button>
                                 </div>
-                            </form>
+                                <form id="cardForm" class="space-y-3">
+                                    <div><label for="cardFront" class="block text-sm font-medium text-gray-600 mb-1">Front (Question)</label><input id="cardFront" type="text" placeholder="Question or term" class="input-field" required></div>
+                                    <div><label for="cardBack" class="block text-sm font-medium text-gray-600 mb-1">Back (Answer)</label><textarea id="cardBack" placeholder="Answer or explanation" class="input-field" rows="4" required></textarea></div>
+                                    <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-2">
+                                        <button type="button" data-close-modal="addCardModal" class="px-5 py-3 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 font-medium transition">Cancel</button>
+                                        <button type="submit" class="px-5 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition">Add Card</button>
+                                    </div>
+                                </form>
+                            </div>
                         </div>
 
                         <!-- Flashcard Display -->
@@ -1262,43 +1302,61 @@
             <div id="notesSection" class="section hidden">
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     <div class="lg:col-span-1">
-                        <div class="glass p-6 rounded-2xl sticky top-6">
-                            <h2 class="text-xl font-bold text-gray-800 mb-4">Create Note</h2>
-                            <form id="noteForm" class="space-y-4">
-                                <div>
-                                    <label class="block text-sm font-medium text-gray-600 mb-1">Title</label>
-                                    <input id="noteTitle" type="text" placeholder="Note title" class="input-field"
-                                        required>
-                                </div>
-                                <div>
-                                    <label class="block text-sm font-medium text-gray-600 mb-1">Category</label>
-                                    <select id="noteCategory" class="input-field">
-                                        <option value="general">General</option>
-                                        <option value="lecture">Lecture</option>
-                                        <option value="reading">Reading</option>
-                                        <option value="idea">Idea</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-sm font-medium text-gray-600 mb-1">Content</label>
-                                    <textarea id="noteContent" placeholder="Write your notes here..."
-                                        class="input-field" rows="8" required></textarea>
-                                </div>
-                                <button type="submit"
-                                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg transition">Save
-                                    Note</button>
-                            </form>
+                        <div class="glass p-6 rounded-2xl">
+                            <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center mb-4">
+                                <i data-lucide="notebook-pen" class="w-6 h-6"></i>
+                            </div>
+                            <h2 class="text-xl font-bold text-gray-800 mb-2">Capture your ideas</h2>
+                            <p class="text-sm text-gray-500 mb-5">Keep your study notes organised and easy to find.</p>
+                            <button id="openNoteModal" type="button" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition flex items-center justify-center gap-2">
+                                <i data-lucide="plus" class="w-4 h-4"></i> Create Note
+                            </button>
                         </div>
                     </div>
                     <div class="lg:col-span-2">
                         <div class="glass p-6 rounded-2xl min-h-[500px]">
-                            <div class="flex justify-between items-center mb-6">
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
                                 <h2 class="text-xl font-bold text-gray-800">My Notes</h2>
-                                <input type="text" id="noteSearch" placeholder="Search notes..."
-                                    class="input-field max-w-xs" oninput="searchNotes()">
+                                <input type="text" id="noteSearch" placeholder="Search notes..." class="input-field sm:max-w-xs" oninput="searchNotes()">
                             </div>
                             <div id="notesList" class="space-y-4"></div>
                         </div>
+                    </div>
+                </div>
+                <div id="noteModal" class="fixed inset-0 z-[400] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
+                    <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" data-close-modal="noteModal"></div>
+                    <div class="relative glass w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl p-6 sm:p-8 shadow-2xl">
+                        <div class="flex items-start justify-between gap-4 mb-6">
+                            <div>
+                                <p class="text-sm font-semibold text-blue-700 mb-1">Notes</p>
+                                <h2 id="noteModalTitle" class="text-2xl font-bold text-gray-800">Create a note</h2>
+                                <p class="text-sm text-gray-500 mt-1">Write down what you want to remember.</p>
+                            </div>
+                            <button type="button" class="p-2 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700" aria-label="Close note dialog" data-close-modal="noteModal"><i data-lucide="x" class="w-5 h-5"></i></button>
+                        </div>
+                        <form id="noteForm" class="space-y-4">
+                            <div>
+                                <label for="noteTitle" class="block text-sm font-medium text-gray-600 mb-1">Title</label>
+                                <input id="noteTitle" type="text" placeholder="Note title" class="input-field" required>
+                            </div>
+                            <div>
+                                <label for="noteCategory" class="block text-sm font-medium text-gray-600 mb-1">Category</label>
+                                <select id="noteCategory" class="input-field">
+                                    <option value="general">General</option>
+                                    <option value="lecture">Lecture</option>
+                                    <option value="reading">Reading</option>
+                                    <option value="idea">Idea</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="noteContent" class="block text-sm font-medium text-gray-600 mb-1">Content</label>
+                                <textarea id="noteContent" placeholder="Write your notes here..." class="input-field" rows="8" required></textarea>
+                            </div>
+                            <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-2">
+                                <button type="button" data-close-modal="noteModal" class="px-5 py-3 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 font-medium transition">Cancel</button>
+                                <button type="submit" class="px-5 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold transition">Save Note</button>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -1768,12 +1826,15 @@
 
         document.getElementById('openTaskModal').addEventListener('click', () => openFormModal('taskModal', 'taskTitle'));
         document.getElementById('openResourceModal').addEventListener('click', () => openFormModal('resourceModal', 'resTitle'));
+        document.getElementById('openQuizModal').addEventListener('click', () => openFormModal('quizModal', 'quizTitle'));
+        document.getElementById('openDeckModal').addEventListener('click', () => openFormModal('deckModal', 'deckName'));
+        document.getElementById('openNoteModal').addEventListener('click', () => openFormModal('noteModal', 'noteTitle'));
         document.querySelectorAll('[data-close-modal]').forEach(button => {
             button.addEventListener('click', () => closeFormModal(button.dataset.closeModal));
         });
         document.addEventListener('keydown', event => {
             if (event.key === 'Escape') {
-                ['taskModal', 'resourceModal'].forEach(modalId => {
+                ['taskModal', 'resourceModal', 'quizModal', 'deckModal', 'noteModal', 'addCardModal'].forEach(modalId => {
                     const modal = document.getElementById(modalId);
                     if (modal && !modal.classList.contains('hidden')) closeFormModal(modalId);
                 });
@@ -1957,6 +2018,7 @@ pauiLoadAccess();
             else {
                 e.target.reset();
                 document.getElementById('quizQuestionsContainer').innerHTML = '<div class="quiz-pair space-y-2 p-2 bg-gray-50 rounded border border-gray-100"><input type="text" class="quiz-q input-field text-sm" placeholder="Question"><input type="text" class="quiz-a input-field text-sm" placeholder="Answer"></div>';
+                closeFormModal('quizModal');
                 loadQuizzes();
             }
         });
@@ -2184,7 +2246,7 @@ pauiLoadAccess();
                 subject: document.getElementById('deckSubject').value
             }]);
             if (error) alert("Error: " + error.message);
-            else { e.target.reset(); loadDecks(); }
+            else { e.target.reset(); closeFormModal('deckModal'); loadDecks(); }
         });
 
         async function loadDecks() {
@@ -2243,11 +2305,11 @@ pauiLoadAccess();
         }
 
         function showAddCardForm() {
-            document.getElementById('addCardForm').classList.remove('hidden');
+            openFormModal('addCardModal', 'cardFront');
         }
 
         function hideAddCardForm() {
-            document.getElementById('addCardForm').classList.add('hidden');
+            closeFormModal('addCardModal');
             document.getElementById('cardForm').reset();
         }
 
@@ -2339,7 +2401,7 @@ pauiLoadAccess();
                 category: document.getElementById('noteCategory').value
             }]);
             if (error) alert("Error: " + error.message);
-            else { e.target.reset(); loadNotes(); }
+            else { e.target.reset(); closeFormModal('noteModal'); loadNotes(); }
         });
 
         async function loadNotes() {
