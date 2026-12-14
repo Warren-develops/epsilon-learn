@@ -716,22 +716,15 @@
             <div id="trackerSection" class="section hidden">
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     <div class="lg:col-span-1">
-                        <div class="glass p-6 rounded-2xl sticky top-6">
-                            <h2 class="text-xl font-bold text-gray-800 mb-4">Add New Task</h2>
-                            <form id="taskForm" class="space-y-4">
-                                <div><label class="block text-sm font-medium text-gray-600 mb-1">Task
-                                        Title</label><input id="taskTitle" type="text"
-                                        placeholder="e.g. Finish Math Chapter 4" class="input-field" required></div>
-                                <div><label
-                                        class="block text-sm font-medium text-gray-600 mb-1">Description</label><textarea
-                                        id="taskDesc" placeholder="Details..." class="input-field" rows="3"></textarea>
-                                </div>
-                                <div><label class="block text-sm font-medium text-gray-600 mb-1">Due Date</label><input
-                                        id="taskDate" type="date" class="input-field"></div>
-                                <button type="submit"
-                                    class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-3 rounded-lg transition">Add
-                                    Task</button>
-                            </form>
+                        <div class="glass p-6 rounded-2xl">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
+                                <i data-lucide="list-plus" class="w-6 h-6"></i>
+                            </div>
+                            <h2 class="text-xl font-bold text-gray-800 mb-2">Stay on track</h2>
+                            <p class="text-sm text-gray-500 mb-5">Break your goals into manageable tasks and keep an eye on what’s due.</p>
+                            <button id="openTaskModal" type="button" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-lg transition flex items-center justify-center gap-2">
+                                <i data-lucide="plus" class="w-4 h-4"></i> Add New Task
+                            </button>
                         </div>
                     </div>
                     <div class="lg:col-span-2">
@@ -751,32 +744,43 @@
                         </div>
                     </div>
                 </div>
+                <div id="taskModal" class="fixed inset-0 z-[400] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+                    <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" data-close-modal="taskModal"></div>
+                    <div class="relative glass w-full max-w-lg rounded-2xl p-6 sm:p-8 shadow-2xl">
+                        <div class="flex items-start justify-between gap-4 mb-6">
+                            <div>
+                                <p class="text-sm font-semibold text-emerald-700 mb-1">Work Tracker</p>
+                                <h2 id="taskModalTitle" class="text-2xl font-bold text-gray-800">Add a new task</h2>
+                                <p class="text-sm text-gray-500 mt-1">Add the details now; you can update your progress later.</p>
+                            </div>
+                            <button type="button" class="p-2 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700" aria-label="Close task dialog" data-close-modal="taskModal"><i data-lucide="x" class="w-5 h-5"></i></button>
+                        </div>
+                        <form id="taskForm" class="space-y-4">
+                            <div><label for="taskTitle" class="block text-sm font-medium text-gray-600 mb-1">Task title</label><input id="taskTitle" type="text" placeholder="e.g. Finish Math Chapter 4" class="input-field" required></div>
+                            <div><label for="taskDesc" class="block text-sm font-medium text-gray-600 mb-1">Description <span class="font-normal text-gray-400">(optional)</span></label><textarea id="taskDesc" placeholder="Add a few details..." class="input-field" rows="3"></textarea></div>
+                            <div><label for="taskDate" class="block text-sm font-medium text-gray-600 mb-1">Due date <span class="font-normal text-gray-400">(optional)</span></label><input id="taskDate" type="date" class="input-field"></div>
+                            <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-2">
+                                <button type="button" data-close-modal="taskModal" class="px-5 py-3 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 font-medium transition">Cancel</button>
+                                <button type="submit" class="px-5 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition">Add Task</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
             </div>
 
             <!-- STUDY TOOLS SECTION -->
             <div id="toolsSection" class="section hidden">
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     <div class="lg:col-span-1">
-                        <div class="glass p-6 rounded-2xl sticky top-6">
-                            <h2 class="text-xl font-bold text-gray-800 mb-4">Save Resource</h2>
-                            <form id="resourceForm" class="space-y-4">
-                                <div><label class="block text-sm font-medium text-gray-600 mb-1">Title</label><input
-                                        id="resTitle" type="text" placeholder="e.g. Python Docs" class="input-field"
-                                        required></div>
-                                <div><label class="block text-sm font-medium text-gray-600 mb-1">URL</label><input
-                                        id="resUrl" type="url" placeholder="https://..." class="input-field" required>
-                                </div>
-                                <div><label class="block text-sm font-medium text-gray-600 mb-1">Category</label><select
-                                        id="resCategory" class="input-field">
-                                        <option value="reading">Reading</option>
-                                        <option value="video">Video</option>
-                                        <option value="course">Course</option>
-                                        <option value="tool">Tool</option>
-                                    </select></div>
-                                <button type="submit"
-                                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg transition">Save
-                                    Link</button>
-                            </form>
+                        <div class="glass p-6 rounded-2xl">
+                            <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center mb-4">
+                                <i data-lucide="bookmark-plus" class="w-6 h-6"></i>
+                            </div>
+                            <h2 class="text-xl font-bold text-gray-800 mb-2">Build your library</h2>
+                            <p class="text-sm text-gray-500 mb-5">Keep useful websites, videos, courses, and tools together in one place.</p>
+                            <button id="openResourceModal" type="button" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-lg transition flex items-center justify-center gap-2">
+                                <i data-lucide="plus" class="w-4 h-4"></i> Save a Resource
+                            </button>
                         </div>
                     </div>
                     <div class="lg:col-span-2">
@@ -784,6 +788,28 @@
                             <h2 class="text-xl font-bold text-gray-800 mb-6">Library</h2>
                             <div id="resourcesList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                         </div>
+                    </div>
+                </div>
+                <div id="resourceModal" class="fixed inset-0 z-[400] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="resourceModalTitle">
+                    <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" data-close-modal="resourceModal"></div>
+                    <div class="relative glass w-full max-w-lg rounded-2xl p-6 sm:p-8 shadow-2xl">
+                        <div class="flex items-start justify-between gap-4 mb-6">
+                            <div>
+                                <p class="text-sm font-semibold text-blue-700 mb-1">Study Tools</p>
+                                <h2 id="resourceModalTitle" class="text-2xl font-bold text-gray-800">Save a resource</h2>
+                                <p class="text-sm text-gray-500 mt-1">Add a learning link to your personal library.</p>
+                            </div>
+                            <button type="button" class="p-2 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700" aria-label="Close resource dialog" data-close-modal="resourceModal"><i data-lucide="x" class="w-5 h-5"></i></button>
+                        </div>
+                        <form id="resourceForm" class="space-y-4">
+                            <div><label for="resTitle" class="block text-sm font-medium text-gray-600 mb-1">Title</label><input id="resTitle" type="text" placeholder="e.g. Python documentation" class="input-field" required></div>
+                            <div><label for="resUrl" class="block text-sm font-medium text-gray-600 mb-1">URL</label><input id="resUrl" type="url" placeholder="https://..." class="input-field" required></div>
+                            <div><label for="resCategory" class="block text-sm font-medium text-gray-600 mb-1">Category</label><select id="resCategory" class="input-field"><option value="reading">Reading</option><option value="video">Video</option><option value="course">Course</option><option value="tool">Tool</option></select></div>
+                            <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-2">
+                                <button type="button" data-close-modal="resourceModal" class="px-5 py-3 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 font-medium transition">Cancel</button>
+                                <button type="submit" class="px-5 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition">Save Resource</button>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -1721,6 +1747,39 @@
         closeSidebar.addEventListener('click', toggleSidebar);
         sidebarOverlay.addEventListener('click', toggleSidebar);
 
+        function openFormModal(modalId, focusId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            const focusTarget = document.getElementById(focusId);
+            if (focusTarget) setTimeout(() => focusTarget.focus(), 0);
+            lucide.createIcons();
+        }
+
+        function closeFormModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            if (!document.querySelector('[role="dialog"]:not(.hidden)')) document.body.style.overflow = '';
+        }
+
+        document.getElementById('openTaskModal').addEventListener('click', () => openFormModal('taskModal', 'taskTitle'));
+        document.getElementById('openResourceModal').addEventListener('click', () => openFormModal('resourceModal', 'resTitle'));
+        document.querySelectorAll('[data-close-modal]').forEach(button => {
+            button.addEventListener('click', () => closeFormModal(button.dataset.closeModal));
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                ['taskModal', 'resourceModal'].forEach(modalId => {
+                    const modal = document.getElementById(modalId);
+                    if (modal && !modal.classList.contains('hidden')) closeFormModal(modalId);
+                });
+            }
+        });
+
         document.querySelectorAll('.nav-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 const page = btn.dataset.page;
@@ -2056,7 +2115,7 @@ pauiLoadAccess();
         // --- TRACKER ---
         document.getElementById('taskForm').addEventListener('submit', async (e) => {
             e.preventDefault(); const { error } = await supabaseClient.from('learner_tasks').insert([{ user_id: currentUser.id, title: document.getElementById('taskTitle').value, description: document.getElementById('taskDesc').value, due_date: document.getElementById('taskDate').value, completed: false }]);
-            if (error) alert("Error saving task: " + error.message); else { e.target.reset(); loadTasks(); }
+            if (error) alert("Error saving task: " + error.message); else { e.target.reset(); closeFormModal('taskModal'); loadTasks(); }
         });
         async function loadTasks() {
             let query = supabaseClient.from('learner_tasks').select('*').eq('user_id', currentUser.id).order('created_at', { ascending: false });
@@ -2088,7 +2147,7 @@ pauiLoadAccess();
         // --- TOOLS ---
         document.getElementById('resourceForm').addEventListener('submit', async (e) => {
             e.preventDefault(); const { error } = await supabaseClient.from('learner_resources').insert([{ user_id: currentUser.id, title: document.getElementById('resTitle').value, url: document.getElementById('resUrl').value, category: document.getElementById('resCategory').value }]);
-            if (error) alert("Error saving resource: " + error.message); else { e.target.reset(); loadResources(); }
+            if (error) alert("Error saving resource: " + error.message); else { e.target.reset(); closeFormModal('resourceModal'); loadResources(); }
         });
         async function loadResources() {
             const { data: resources } = await supabaseClient.from('learner_resources').select('*').eq('user_id', currentUser.id).order('created_at', { ascending: false });
